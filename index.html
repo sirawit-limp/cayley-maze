@@ -36,9 +36,10 @@ kbd { font:700 14px var(--font); border:1.5px solid currentColor; border-radius:
 .plate { background:rgba(230,234,232,.94); border:2px solid var(--ink); border-radius:3px; }
 
 /* ---------- เมนู ---------- */
-#select { position:fixed; inset:0; z-index:5; overflow:auto; display:flex; align-items:center; justify-content:center; padding:32px 16px;
+/* จัดกลางด้วย margin:auto (ไม่ใช่ align-items:center) เมนูที่สูงกว่าจอจะเลื่อนขึ้นไปถึงด้านบนได้ */
+#select { position:fixed; inset:0; z-index:5; overflow:auto; -webkit-overflow-scrolling:touch; display:flex; padding:32px 16px;
   background: radial-gradient(ellipse at 50% 45%, #121514 0%, #000 62%); }
-#menu { width:min(980px, 100%); padding:44px 48px 36px; animation: flicker 1.4s steps(1) 1; }
+#menu { width:min(980px, 100%); margin:auto; padding:44px 48px 36px; animation: flicker 1.4s steps(1) 1; }
 @keyframes flicker { 0% { opacity:.15 } 8% { opacity:1 } 12% { opacity:.3 } 20% { opacity:1 } 23% { opacity:.6 } 30%,100% { opacity:1 } }
 @media (prefers-reduced-motion: reduce) { #menu { animation:none; } }
 #menu h1 { font-size:56px; line-height:1.05; margin:0; font-weight:700; letter-spacing:-.5px; }
